@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/great-vibes/400.css';
+@import '@fontsource-variable/figtree';
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-arabic: 'Amiri', serif;
+
+  --color-wine: #5a0c1f;
+  --color-wine-deep: #430815;
+  --color-wine-soft: #7a1b30;
+  --color-gold: #c9a45c;
+  --color-gold-light: #ecd8a6;
+  --color-paper: #f6ede0;
+  --color-paper-deep: #ebe0d4;
+  --color-ink: #5a0c1f;
+  --color-ink-soft: #7d5a64;
+}
+
+html {
+  background: #3a0712;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* mirrored 2x2 paper tile (public/img/paper-tile.webp) — repeats with no visible seams */
+.paper-bg {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: #f6ede0 url('/img/paper-tile.webp') top center / 1444px auto repeat;
+}
+body.is-locked { overflow: hidden; touch-action: none; }
+
+/* a soft vignette on wide screens so the phone-width column feels intentional */
+@media (min-width: 560px) {
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(90, 12, 31, 0.14) 100%);
+  }
+}
+
+/* burgundy card surface with a fine vertical weave like the reference */
+.wine-surface {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0 2px, rgba(0,0,0,0.02) 2px 4px),
+    radial-gradient(120% 80% at 50% 0%, #6e1329 0%, #5a0c1f 45%, #4d0a1a 100%);
+  box-shadow: 0 30px 60px -20px rgba(60, 5, 20, 0.55), 0 8px 24px -8px rgba(60, 5, 20, 0.4);
+}
+.wine-inner-border::after {
+  content: '';
+  position: absolute; inset: 14px; border-radius: 26px; pointer-events: none;
+  border: 1px solid rgba(214, 182, 120, 0.28);
+}
+
+.text-gold-grad {
+  background: linear-gradient(180deg, #f3e2b6 0%, #dcc08a 60%, #c9a45c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.shine { position: relative; overflow: hidden; }
+.shine::before {
+  content: ''; position: absolute; top: 0; left: -80%; width: 60%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: skewX(-18deg); transition: left 0.7s ease;
+}
+.shine:hover::before { left: 130%; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(0deg);} 50% { transform: translateY(-6px) rotate(1.2deg);} }
+@keyframes chevron { 0%,100% { transform: translateY(0); opacity: .55;} 50% { transform: translateY(6px); opacity: 1;} }
+@keyframes ripple { 0% { transform: scale(.6); opacity: .55;} 100% { transform: scale(1.7); opacity: 0;} }
+@keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.6);} 50% { opacity: 1; transform: scale(1);} }
+@keyframes raysSpin { to { transform: translate(-50%, -50%) rotate(360deg);} }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@keyframes foilSweep { 0% { background-position: 130% 0; } 60%,100% { background-position: -80% 0; } }
